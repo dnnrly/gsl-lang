@@ -87,9 +87,8 @@ sets:
       description: |
         Elements whose failure has immediate user or business impact.
       guidance: |
-        Apply `@critical` to services and sets that must be operated with the
-        highest priority. Set `tier` to the operational tier that owns the
-        response.
+        Apply `@critical` to services that must be operated with the highest
+        priority. Set `tier` to the operational tier that owns the response.
       attributes:
         type: object
         required:
