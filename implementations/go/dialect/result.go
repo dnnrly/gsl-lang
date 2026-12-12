@@ -10,6 +10,11 @@ import (
 )
 
 // Outcome is the result of dialect conformance validation.
+//
+// Incomplete validation — an invalid dialect, a matching error, or a
+// projection error — is returned as an error by Dialect.Validate, never as an
+// Outcome. The command-line tool maps such an error to its "incomplete" exit
+// code (spec §11.4).
 type Outcome int
 
 const (
@@ -20,11 +25,6 @@ const (
 	// OutcomeNonConforming means the dialect is valid, validation completed,
 	// and one or more matched elements violated their constraints.
 	OutcomeNonConforming
-
-	// OutcomeIncomplete means matching or validation failed in a way that
-	// prevented the required checks from completing. It is never reported as
-	// conformance.
-	OutcomeIncomplete
 )
 
 func (o Outcome) String() string {
@@ -33,8 +33,6 @@ func (o Outcome) String() string {
 		return "conforming"
 	case OutcomeNonConforming:
 		return "non-conforming"
-	case OutcomeIncomplete:
-		return "incomplete"
 	default:
 		return fmt.Sprintf("unknown(%d)", int(o))
 	}

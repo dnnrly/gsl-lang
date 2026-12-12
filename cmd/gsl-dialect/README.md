@@ -79,9 +79,13 @@ Loads the dialect and prints the projected attribute map for every matched
 element, keyed by rule label (or set name) and element reference. Each
 reference maps to a **list** of projected instances, so two elements that share
 a reference (for example two unlabelled edges between the same endpoints) are
-both reported rather than one overwriting the other. This is the JSON instance a dialect's
-schemas validate; it is useful for debugging projection independently of JSON
-Schema validation.
+both reported rather than one overwriting the other. These maps are the JSON
+instances a dialect's schemas validate; they are useful for debugging projection
+independently of JSON Schema validation.
+
+Rules are keyed by label. Rule names need not be unique (spec §6.1), so two
+rules that share a name are grouped under that label in the output. Unnamed
+rules receive distinct section-and-position labels such as `nodes.rules[0]`.
 
 ```json
 {

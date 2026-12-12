@@ -99,6 +99,9 @@ func TestDialectSchemaRejectsMalformedDocuments(t *testing.T) {
 		"01-document/17_policy_not_boolean",
 		"01-document/18_definitions_not_mapping",
 		"01-document/19_invalid_set_name",
+		"01-document/21_title_not_a_string",
+		"01-document/22_rule_description_not_a_string",
+		"01-document/23_set_guidance_not_a_string",
 	}
 	root := filepath.Join("..", "..", "tests", "conformance", "dialects")
 	for _, name := range cases {

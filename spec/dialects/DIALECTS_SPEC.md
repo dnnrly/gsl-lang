@@ -193,7 +193,7 @@ Rules within a section are ordered. Implementations MUST preserve their document
 
 Ordering does not create first-match-wins behaviour. Every rule that matches an element applies independently (Section 8.4).
 
-A rule MAY contain `name`, a non-empty string used as a dialect-local label for readability and diagnostics. It does not create a new GSL element type. A rule name need not be unique. When a rule has no name, implementations SHOULD identify it by its section and zero-based position, for example `nodes.rules[0]`.
+A rule MAY contain `name`, a non-empty string used as a dialect-local label for readability and diagnostics. It does not create a new GSL element type. A rule name need not be unique, so a label is not a unique identifier. When a rule has no name, implementations SHOULD identify it by its section and zero-based position, for example `nodes.rules[0]`. Output that keys by label, such as the reference `project` command, groups rules that share a name under that key.
 
 ### 6.2 Match
 

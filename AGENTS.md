@@ -39,7 +39,10 @@ The repository is organised so that language definitions, implementations and
 shared test material are independent:
 
 - `spec/` — language-neutral normative specifications (`spec/gsl/` for GSL,
-  `spec/gql/` for GQL, `spec/dialects/` for dialect documents).
+  `spec/gql/` for GQL, `spec/dialects/` for dialect documents). One exception:
+  `spec/dialects/schema.go` is a tiny Go `go:embed` package that ships the
+  adjacent `dialect.schema.json`; it must live beside the file and holds no
+  language content.
 - `implementations/` — one directory per implementation (`implementations/go/`
   is the canonical reference; `implementations/typescript/` is an npm workspace
   with GSL and GQL packages — see below).
