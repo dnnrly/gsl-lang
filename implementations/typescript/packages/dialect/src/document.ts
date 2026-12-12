@@ -284,9 +284,9 @@ export function load(source: string): Dialect {
   return new Dialect(
     id,
     version,
-    asString(root["title"]),
-    asString(root["description"]),
-    asString(root["guidance"]),
+    optionalString("title", root["title"]),
+    optionalString("description", root["description"]),
+    optionalString("guidance", root["guidance"]),
     nodeRules,
     edgeRules,
     policy,
@@ -338,8 +338,8 @@ function parseRule(
     name,
     representation,
     index,
-    asString(value["description"]),
-    asString(value["guidance"]),
+    optionalString(`${path}.description`, value["description"]),
+    optionalString(`${path}.guidance`, value["guidance"]),
     query,
     expr,
     schema,
@@ -452,8 +452,8 @@ function parseSetDefinition(name: string, value: unknown): SetDefinition {
 
   return new SetDefinition(
     name,
-    asString(value["description"]),
-    asString(value["guidance"]),
+    optionalString(`${path}.description`, value["description"]),
+    optionalString(`${path}.guidance`, value["guidance"]),
     validate,
   );
 }
@@ -542,8 +542,12 @@ function isMapping(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
-function asString(value: unknown): string {
-  return typeof value === "string" ? value : "";
+function optionalString(path: string, value: unknown): string {
+  if (value === undefined || value === null) return "";
+  if (typeof value !== "string") {
+    throw new LoadError(path, "must be a string");
+  }
+  return value;
 }
 
 function message(err: unknown): string {

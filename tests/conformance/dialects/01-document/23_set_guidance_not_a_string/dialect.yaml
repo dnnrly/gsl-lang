@@ -1,0 +1,6 @@
+id: prose-types
+version: "1"
+sets:
+  definitions:
+    critical:
+      guidance: 7

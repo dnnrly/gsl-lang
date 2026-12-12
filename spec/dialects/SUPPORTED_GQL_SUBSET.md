@@ -68,8 +68,9 @@ The expansion produces an expression that parses under the full GQL grammar and
 evaluates to a graph, exactly as a `subgraph` expression does in GQL (§3 of the
 grammar). The elements of that graph are the raw match set; the dialect then
 selects only the elements whose kind matches the enclosing section (spec §8.2).
-Because the expansion fixes the element prefix to the section, the raw match set
-and the selected kind agree by construction.
+Because the expansion fixes the element prefix to the section — and the
+edge-only predicates below are confined to edge rules — the raw match set and
+the selected kind agree by construction.
 
 There is no set match form. Sets are described by named definitions and
 declaration policy, not selected by a query (spec §7).
@@ -83,15 +84,22 @@ written as a bare attribute term joined by `AND`:
 - Inequality: `zone != "C"`.
 - Existence: `team exists`, `protocol not exists`.
 - Set membership: `in @critical`, `not in @deprecated`.
-- Parent existence: `parent exists`, `parent not exists`.
-- Dependency: `depends on protocol == "http"`.
-- Depth: `depth == 0`, `depth != 0`.
 - Compound terms joined by `AND`: `team == "payments" AND zone == "B"`.
 
 All terms in a compound predicate target the enclosing section's element kind, so
 they necessarily refer to the same element kind.
 
-### 2.1 Type-sensitive equality
+### 2.1 Edge-only predicates
+
+The following predicates describe edge hierarchy. GQL defines them only for
+edges (QUERY_SPEC §17.2), so they are valid **only** in `edges.rules`. An
+implementation MUST reject them when they appear in a `nodes.rules` match.
+
+- Parent existence: `parent exists`, `parent not exists`.
+- Dependency: `depends on protocol == "http"`.
+- Depth: `depth == 0`, `depth != 0`.
+
+### 2.2 Type-sensitive equality
 
 As of the numeric-literal correction recorded in `DIALECTS_SPEC.md` §17 and the
 GQL specification, value equality is **type-sensitive**: a number literal
@@ -108,7 +116,7 @@ replicas == 3
 replicas == "3"
 ```
 
-### 2.2 Rejected explicit prefixes
+### 2.3 Rejected explicit prefixes
 
 A match expression MUST NOT contain an explicit element prefix. Writing
 `node.kind == "service"` (or `edge.`/`set.`) is an invalid dialect, even when

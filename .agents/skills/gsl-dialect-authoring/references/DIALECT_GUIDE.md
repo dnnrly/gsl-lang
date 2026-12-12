@@ -213,7 +213,8 @@ and stating it twice invites disagreement.
 Not supported in this subset: graph traversal, `scope`, query pipelines, graph
 algebra, transformations, and range comparisons — the GQL grammar has no `>`,
 `>=`, `<` or `<=` operators, so `replicas > 1` is rejected at load. Select with
-equality, inequality, `exists`, set membership or depth instead. An unsupported
+equality, inequality, `exists` or set membership; in edge rules only, you may
+also use `parent`, `depth` and `depends on`. An unsupported
 or malformed match expression is an **invalid dialect**, rejected before graph
 validation begins. The precise grammar is documented in
 [`SUPPORTED_GQL_SUBSET.md`](../../../../spec/dialects/SUPPORTED_GQL_SUBSET.md); the full
@@ -362,7 +363,7 @@ Pointer** into the projected instance:
 
 ```
 Non-conforming: 1 violation(s) in model.gsl
-  node gateway /replicas: minimum: got 0, want 1
+  Service: node gateway /replicas: minimum: got 0, want 1
 ```
 
 A policy violation has an empty JSON Pointer because it is about declaration,

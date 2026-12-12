@@ -128,7 +128,7 @@ the check reports conformance, and setting `replicas=0` produces:
 
 ```text
 Non-conforming: 1 violation(s) in model.gsl
-  node gateway /replicas: minimum: got 0, want 1
+  Service: node gateway /replicas: minimum: got 0, want 1
 ```
 
 ## Step 5 — Report honestly

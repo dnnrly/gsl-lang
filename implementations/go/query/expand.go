@@ -46,14 +46,16 @@ var (
 // expands to `subgraph node.kind == "service" AND node.active exists`.
 //
 // The rewrite is token-aware: string literals and numbers are never modified,
-// and grammatical keywords (`AND`, `exists`, `not`, `in`, `parent`, `depends`,
-// `on`) are preserved. `depth` is a derived edge attribute and always expands
-// to `edge.depth`, regardless of element.
+// and grammatical keywords (`AND`, `exists`, `not`, `in`) are preserved.
+// `parent`, `depends on` and `depth` describe edge hierarchy and are valid only
+// for element "edge"; they are rejected for node rules because GQL defines no
+// node variants of those predicates.
 //
 // ExpandMatchQuery returns an error if the expression contains an explicit
-// element prefix, an explicit `subgraph` keyword, a pipeline, or another token
-// that cannot appear in a bare match predicate. Callers MUST NOT fall back to
-// evaluating the unexpanded input.
+// element prefix, an explicit `subgraph` keyword, a pipeline, an edge-only
+// predicate under a node rule, or another token that cannot appear in a bare
+// match predicate. Callers MUST NOT fall back to evaluating the unexpanded
+// input.
 func ExpandMatchQuery(element, expr string) (string, error) {
 	if element != "node" && element != "edge" {
 		return "", fmt.Errorf("unsupported element prefix %q", element)
@@ -127,13 +129,18 @@ func ExpandMatchQuery(element, expr string) (string, error) {
 				continue
 			}
 
+			// `parent`, `depends on` and `depth` describe edge hierarchy and
+			// are edge-only predicates in GQL; a node rule cannot express them.
+			if (word == "parent" || word == "depends" || word == "depth") && element != "edge" {
+				return "", fmt.Errorf("predicate %q is only valid in an edge rule", word)
+			}
+
 			// Grammatical keywords.
 			switch word {
 			case "AND":
 				emit("AND")
 				expectTerm = true
 			case "depth":
-				// A derived edge attribute, independent of the element.
 				emit("edge.depth")
 				expectTerm = false
 				sawTerm = true

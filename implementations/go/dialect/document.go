@@ -21,9 +21,9 @@ import (
 type rawDialect struct {
 	ID          yaml.Node `yaml:"id"`
 	Version     yaml.Node `yaml:"version"`
-	Title       string    `yaml:"title"`
-	Description string    `yaml:"description"`
-	Guidance    string    `yaml:"guidance"`
+	Title       yaml.Node `yaml:"title"`
+	Description yaml.Node `yaml:"description"`
+	Guidance    yaml.Node `yaml:"guidance"`
 	Nodes       yaml.Node `yaml:"nodes"`
 	Edges       yaml.Node `yaml:"edges"`
 	Sets        yaml.Node `yaml:"sets"`
@@ -39,8 +39,8 @@ type rawRule struct {
 	Name        yaml.Node `yaml:"name"`
 	Match       yaml.Node `yaml:"match"`
 	Attributes  yaml.Node `yaml:"attributes"`
-	Description string    `yaml:"description"`
-	Guidance    string    `yaml:"guidance"`
+	Description yaml.Node `yaml:"description"`
+	Guidance    yaml.Node `yaml:"guidance"`
 }
 
 // rawSets mirrors the supported fields of the sets section.
@@ -59,8 +59,8 @@ type rawSetPolicy struct {
 
 // rawSetDefinition mirrors the supported fields of a set definition.
 type rawSetDefinition struct {
-	Description string    `yaml:"description"`
-	Guidance    string    `yaml:"guidance"`
+	Description yaml.Node `yaml:"description"`
+	Guidance    yaml.Node `yaml:"guidance"`
 	Attributes  yaml.Node `yaml:"attributes"`
 }
 
@@ -93,12 +93,25 @@ func load(r io.Reader) (*Dialect, error) {
 		return nil, err
 	}
 
+	title, err := optionalString(&raw.Title, "title")
+	if err != nil {
+		return nil, err
+	}
+	description, err := optionalString(&raw.Description, "description")
+	if err != nil {
+		return nil, err
+	}
+	guidance, err := optionalString(&raw.Guidance, "guidance")
+	if err != nil {
+		return nil, err
+	}
+
 	d := &Dialect{
 		ID:          id,
 		Version:     version,
-		Title:       raw.Title,
-		Description: raw.Description,
-		Guidance:    raw.Guidance,
+		Title:       title,
+		Description: description,
+		Guidance:    guidance,
 		setPolicy:   DefaultSetPolicy(),
 	}
 
@@ -132,6 +145,23 @@ func requiredString(node *yaml.Node, path string) (string, error) {
 	}
 	if strings.TrimSpace(node.Value) == "" {
 		return "", loadError(path, "required non-empty string")
+	}
+	return node.Value, nil
+}
+
+// optionalString validates an optional prose field such as `title` or a rule's
+// `description`. An absent field and an explicit null both yield the empty
+// string; any other non-string scalar or a collection is rejected rather than
+// coerced, matching the published JSON Schema.
+func optionalString(node *yaml.Node, path string) (string, error) {
+	if node.Kind == 0 {
+		return "", nil
+	}
+	if node.Kind == yaml.ScalarNode && node.Tag == "!!null" {
+		return "", nil
+	}
+	if node.Kind != yaml.ScalarNode || node.Tag != "!!str" {
+		return "", loadError(path, "must be a string (got %s)", nodeTag(node))
 	}
 	return node.Value, nil
 }
@@ -217,12 +247,21 @@ func parseRule(section string, rep Representation, index int, node *yaml.Node) (
 		return nil, err
 	}
 
+	description, err := optionalString(&raw.Description, path+".description")
+	if err != nil {
+		return nil, err
+	}
+	guidance, err := optionalString(&raw.Guidance, path+".guidance")
+	if err != nil {
+		return nil, err
+	}
+
 	return &Rule{
 		Name:           name,
 		Representation: rep,
 		Index:          index,
-		Description:    raw.Description,
-		Guidance:       raw.Guidance,
+		Description:    description,
+		Guidance:       guidance,
 		Query:          q,
 		expr:           expr,
 		schema:         schema,
@@ -374,10 +413,19 @@ func parseSetDefinition(name string, node *yaml.Node) (*SetDefinition, error) {
 		return nil, loadError(path, "invalid set definition: %v", err)
 	}
 
+	description, err := optionalString(&raw.Description, path+".description")
+	if err != nil {
+		return nil, err
+	}
+	guidance, err := optionalString(&raw.Guidance, path+".guidance")
+	if err != nil {
+		return nil, err
+	}
+
 	def := &SetDefinition{
 		Name:        name,
-		Description: raw.Description,
-		Guidance:    raw.Guidance,
+		Description: description,
+		Guidance:    guidance,
 	}
 
 	if raw.Attributes.Kind != 0 {

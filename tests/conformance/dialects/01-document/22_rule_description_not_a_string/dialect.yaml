@@ -1,0 +1,8 @@
+id: prose-types
+version: "1"
+nodes:
+  rules:
+    - match: 'kind == "service"'
+      description: 7
+      attributes:
+        type: object

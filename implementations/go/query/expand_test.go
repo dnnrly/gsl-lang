@@ -57,6 +57,10 @@ func TestExpandMatchQueryRejects(t *testing.T) {
 		{"node", `kind == "service" | remove orphans`},
 		{"edge", `kind == "service" traverse out 1`},
 		{"set", `kind == "service"`}, // no set element prefix exists
+		{"node", `parent exists`},    // edge-only predicate
+		{"node", `parent not exists`},
+		{"node", `depth == 0`},
+		{"node", `depends on protocol == "http"`},
 	}
 	for _, tt := range tests {
 		t.Run(tt.element+"/"+tt.in, func(t *testing.T) {

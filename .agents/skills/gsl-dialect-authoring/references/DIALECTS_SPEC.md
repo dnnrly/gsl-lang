@@ -121,6 +121,10 @@ The following fields are defined at the root:
 
 The fields `id` and `version` MUST be present and valid.
 
+The optional prose fields `title`, `description` and `guidance` MUST be strings
+when present. The same applies to the `description` and `guidance` of a rule or
+set definition.
+
 The sections `nodes`, `edges` and `sets` are OPTIONAL. An omitted section is equivalent to a present section with no rules, no definitions and the default policy. A dialect with no sections is valid and selects nothing.
 
 Unknown fields MUST be ignored by implementations of this version. Implementations MUST NOT reject an otherwise valid dialect solely because it contains an unknown field.
@@ -225,6 +229,7 @@ An implementation MUST reject, as an invalid dialect, a `match` that:
 - is not a single attribute predicate (for example it contains a pipeline `|`, traversal, graph algebra, a graph transformation, or more than one top-level predicate);
 - contains an explicit element prefix (`node.`, `edge.` or `set.`) rather than a bare attribute name;
 - contains an explicit `subgraph` wrapper; or
+- contains an edge-only predicate (`parent`, `depth` or `depends on`) in a node rule; or
 - otherwise does not conform to the supported subset in [`SUPPORTED_GQL_SUBSET.md`](../../../../spec/dialects/SUPPORTED_GQL_SUBSET.md).
 
 Matching determines which graph elements are subject to the rule's constraints. It does not establish that those elements are valid.

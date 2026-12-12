@@ -44,6 +44,10 @@ test("expandMatchQuery rejects expanded forms and out-of-subset input", () => {
     ["node", 'kind == "service" | remove orphans'],
     ["edge", 'kind == "service" traverse out 1'],
     ["set", 'kind == "service"'],
+    ["node", "parent exists"],
+    ["node", "parent not exists"],
+    ["node", "depth == 0"],
+    ["node", 'depends on protocol == "http"'],
   ];
   for (const [element, input] of rejects) {
     assert.throws(

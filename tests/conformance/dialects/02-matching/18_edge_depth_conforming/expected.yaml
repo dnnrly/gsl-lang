@@ -1,0 +1,5 @@
+outcome: conforming
+projection:
+  TopLevel:
+    api->payments:
+      protocol: http

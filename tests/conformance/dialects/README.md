@@ -101,6 +101,9 @@ tests/conformance/dialects/
 | `18_definitions_not_mapping` | `sets.definitions` is a sequence, not a mapping |
 | `19_invalid_set_name` | A definition key is not a GSL set identifier |
 | `20_duplicate_set_definition` | The same set is defined twice |
+| `21_title_not_a_string` | Optional `title` given as a non-string scalar is rejected |
+| `22_rule_description_not_a_string` | A rule `description` given as a non-string scalar is rejected |
+| `23_set_guidance_not_a_string` | A set definition `guidance` given as a non-string scalar is rejected |
 
 All `01-document` fixtures except `03`, `11` and `12` expect `invalid-dialect`.
 
@@ -122,6 +125,10 @@ All `01-document` fixtures except `03`, `11` and `12` expect `invalid-dialect`.
 | `12_scope_rejected` | `scope` is rejected at load |
 | `13_graph_transformation_rejected` | A `make` transformation is rejected at load |
 | `14_graph_source_rejected` | A `from` graph source is rejected at load |
+| `15_node_depth_rejected` | `depth` is edge-only and rejected in a node rule |
+| `16_node_parent_rejected` | `parent` is edge-only and rejected in a node rule |
+| `17_node_depends_on_rejected` | `depends on` is edge-only and rejected in a node rule |
+| `18_edge_depth_conforming` | An edge rule may use `depth` |
 
 ### 03-projection — GSL-to-JSON projection (spec §9)
 
