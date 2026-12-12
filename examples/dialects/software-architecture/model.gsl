@@ -1,4 +1,4 @@
-set critical
+set critical [tier="gold"]
 set deprecated
 
 node platform_team [kind="team", name="Platform Team", active=true]

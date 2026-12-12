@@ -70,6 +70,7 @@ func TestCLIExitCodes(t *testing.T) {
 		{"invalid-dialect", []string{"validate", "-d", invalidDialect, "-i", conforming}, 2},
 		{"missing-dialect-flag", []string{"validate", "-i", conforming}, 2},
 		{"project", []string{"project", "-d", dialectPath, "-i", conforming}, 0},
+		{"schema", []string{"schema"}, 0},
 	}
 
 	for _, tc := range tests {

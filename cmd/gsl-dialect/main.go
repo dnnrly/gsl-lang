@@ -19,6 +19,7 @@ import (
 
 	"github.com/dnnrly/gsl-lang/cmd/internal/cli"
 	"github.com/dnnrly/gsl-lang/guides"
+	dialectschema "github.com/dnnrly/gsl-lang/spec/dialects"
 	"github.com/spf13/cobra"
 )
 
@@ -100,6 +101,17 @@ func newRootCmd() *cobra.Command {
 	projectCmd.Flags().StringVarP(&projectInput, "input", "i", "", "Input GSL file (read from stdin if not provided)")
 	_ = projectCmd.MarkFlagRequired("dialect")
 
+	schemaCmd := &cobra.Command{
+		Use:   "schema",
+		Short: "Print the JSON Schema for dialect documents",
+		Long:  "Print the JSON Schema that describes the structure of a dialect document. Unknown fields are permitted; semantic checks such as match expressions and attribute schemas are left to the validator.",
+		Args:  cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			_, err := cmd.OutOrStdout().Write(dialectschema.Bytes())
+			return err
+		},
+	}
+
 	versionCmd := &cobra.Command{
 		Use:   "version",
 		Short: "Print version information",
@@ -109,7 +121,7 @@ func newRootCmd() *cobra.Command {
 		},
 	}
 
-	rootCmd.AddCommand(validateCmd, projectCmd, versionCmd)
+	rootCmd.AddCommand(validateCmd, projectCmd, schemaCmd, versionCmd)
 
 	dialectDesc, dialectContent, dialectErr := cli.LoadGuide(guides.Guides, "DIALECT_GUIDE.md")
 	cli.BuildAICommand(rootCmd, []cli.GuideSpec{

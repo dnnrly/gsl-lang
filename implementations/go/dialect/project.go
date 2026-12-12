@@ -20,7 +20,7 @@ const (
 // semantic distinctions defined by GSL; it never coerces one value type into
 // another.
 //
-// The mappings are normative (spec §8.3):
+// The mappings are normative (spec §9.3):
 //
 //	string      -> JSON string
 //	float64     -> JSON number (preserving the value)

@@ -84,7 +84,7 @@ gsl-dialect validate -d software-architecture.dialect.yaml -i model.gsl
 
 ```text
 Non-conforming: 1 violation(s) in model.gsl
-  node gateway /replicas: minimum: got 0, want 1
+  Service: node gateway /replicas: minimum: got 0, want 1
 ```
 
 Exit code `1`. The diagnostic names the rule (`Service`), the element

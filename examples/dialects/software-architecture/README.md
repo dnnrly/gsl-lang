@@ -9,11 +9,11 @@ This directory is the reference, end-to-end example of a GSL **dialect**: a
 document that says how a graph should be shaped and what its projected
 attributes must look like. It is the worked example from
 [`spec/dialects/DIALECTS_SPEC.md`](../../../spec/dialects/DIALECTS_SPEC.md)
-(section 13), extended with an edge definition and a set definition.
+(section 14), extended with an edge definition and a set definition.
 
 | File | Purpose |
 |------|---------|
-| `software-architecture.dialect.yaml` | The dialect: two node rules, one edge rule and two set definitions. |
+| `software-architecture.dialect.yaml` | The dialect: one node rule, one edge rule and two set definitions. |
 | `model.gsl` | A small architecture model that conforms to the dialect. |
 
 ## The dialect
@@ -25,12 +25,14 @@ attributes must look like. It is the worked example from
 - `edges.rules[Dependency]` — edges carrying a `protocol`, drawn from the
   controlled vocabulary `http`, `grpc`, `tcp`.
 - `sets.definitions` — named definitions for the `critical` and `deprecated`
-  classifications. Sets are selected by name, not by a query.
+  classifications. Sets are selected by name, not by a query. `critical`
+  requires a `tier` attribute of `gold` or `silver`; `deprecated` documents the
+  set without constraining its attributes.
 
 The `sets.policy` makes declaration strict: undefined sets are rejected, every
-defined set must be present, and a set must have at least one member. Set
-definitions here carry descriptions and guidance but no attribute schema;
-attributes are optional.
+defined set must be present, and a set must have at least one member. The model
+declares `set critical [tier="gold"]`, so the set's own projected attributes are
+validated alongside its members.
 
 A dialect never changes the GSL source syntax. It validates the **projected**
 attributes of each matched element.

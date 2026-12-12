@@ -165,12 +165,16 @@ func writeReportText(w io.Writer, d *dialect.Dialect, name string, report *diale
 		if loc == "" {
 			loc = "/"
 		}
-		fmt.Fprintf(w, "  %s %s %s: %s\n", v.Representation, v.Element, loc, v.Message)
+		label := ""
+		if v.Definition != "" {
+			label = v.Definition + ": "
+		}
+		fmt.Fprintf(w, "  %s%s %s %s: %s\n", label, v.Representation, v.Element, loc, v.Message)
 	}
 }
 
 // reportJSON is the provisional machine-readable validation report. Its shape
-// is not yet standardised (spec §16.4).
+// is not yet standardised (spec §17.6).
 type reportJSON struct {
 	Dialect struct {
 		ID      string `json:"id"`

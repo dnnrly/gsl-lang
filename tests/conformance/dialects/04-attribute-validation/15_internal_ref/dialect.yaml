@@ -1,0 +1,17 @@
+id: internal-ref
+version: '1'
+nodes:
+  rules:
+  - name: Service
+    match: 'kind == "service"'
+    attributes:
+      type: object
+      required:
+      - name
+      properties:
+        name:
+          $ref: '#/$defs/name'
+      $defs:
+        name:
+          type: string
+          minLength: 1

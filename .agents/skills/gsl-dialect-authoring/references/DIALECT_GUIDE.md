@@ -383,6 +383,9 @@ gsl-dialect project -d software-architecture.dialect.yaml -i model.gsl
 
 # Machine-readable report (provisional shape)
 gsl-dialect validate -d software-architecture.dialect.yaml -i model.gsl --json
+
+# The JSON Schema for dialect documents (editor/CI structural checks)
+gsl-dialect schema
 ```
 
 Both commands read the graph from **stdin** when `-i` is omitted. See

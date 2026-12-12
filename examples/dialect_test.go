@@ -88,6 +88,8 @@ func TestDialectExampleProjection(t *testing.T) {
 	// Defined, present sets are selected by their GSL set name.
 	if got := byDef["critical"]; len(got) != 1 {
 		t.Errorf("expected the critical set to be selected, got %v", got)
+	} else if tier := got["critical"].(map[string]any)["tier"]; tier != "gold" {
+		t.Errorf("critical tier = %v, want gold", tier)
 	}
 	if got := byDef["deprecated"]; len(got) != 1 {
 		t.Errorf("expected the deprecated set to be selected, got %v", got)
@@ -104,7 +106,7 @@ func TestDialectExampleMutations(t *testing.T) {
 	}{
 		{
 			name: "missing_required_name",
-			model: `set critical
+			model: `set critical [tier="gold"]
 set deprecated
 node platform_team [kind="team"] @deprecated
 node gateway [kind="service", owner=platform_team, replicas=1] @critical
@@ -113,7 +115,7 @@ node gateway [kind="service", owner=platform_team, replicas=1] @critical
 		},
 		{
 			name: "replicas_below_minimum",
-			model: `set critical
+			model: `set critical [tier="gold"]
 set deprecated
 node platform_team [kind="team"] @deprecated
 node gateway [kind="service", name="Gateway", owner=platform_team, replicas=0] @critical
@@ -122,7 +124,7 @@ node gateway [kind="service", name="Gateway", owner=platform_team, replicas=0] @
 		},
 		{
 			name: "owner_is_a_string_not_a_reference",
-			model: `set critical
+			model: `set critical [tier="gold"]
 set deprecated
 node platform_team [kind="team"] @deprecated
 node gateway [kind="service", name="Gateway", owner="platform_team", replicas=1] @critical
@@ -131,7 +133,7 @@ node gateway [kind="service", name="Gateway", owner="platform_team", replicas=1]
 		},
 		{
 			name: "protocol_outside_vocabulary",
-			model: `set critical
+			model: `set critical [tier="gold"]
 set deprecated
 node platform_team [kind="team"] @deprecated
 node gateway [kind="service", name="Gateway", owner=platform_team, replicas=1] @critical
@@ -139,6 +141,15 @@ node gateway [kind="service", name="Gateway", owner=platform_team, replicas=1] @
 gateway -> platform_team [protocol="amqp"]
 `,
 			violations: []string{"Dependency\x00gateway->platform_team\x00/protocol"},
+		},
+		{
+			name: "set_tier_outside_vocabulary",
+			model: `set critical [tier="bronze"]
+set deprecated
+node platform_team [kind="team"] @deprecated
+node gateway [kind="service", name="Gateway", owner=platform_team, replicas=1] @critical
+`,
+			violations: []string{"critical\x00critical\x00/tier"},
 		},
 	}
 

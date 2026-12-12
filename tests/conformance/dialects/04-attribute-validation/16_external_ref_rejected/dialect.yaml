@@ -1,0 +1,11 @@
+id: external-ref-rejected
+version: '1'
+nodes:
+  rules:
+  - name: Service
+    match: 'kind == "service"'
+    attributes:
+      type: object
+      properties:
+        name:
+          $ref: 'https://example.com/never-loaded.json'

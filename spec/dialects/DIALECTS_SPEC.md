@@ -125,6 +125,8 @@ The sections `nodes`, `edges` and `sets` are OPTIONAL. An omitted section is equ
 
 Unknown fields MUST be ignored by implementations of this version. Implementations MUST NOT reject an otherwise valid dialect solely because it contains an unknown field.
 
+A JSON Schema for this structure is published at [`dialect.schema.json`](dialect.schema.json). It enforces the required root fields and the recognised field types while permitting unknown fields. It is a structural aid: semantic checks such as match-expression support, attribute-schema compilation and `$ref` policy are defined elsewhere and remain the implementation's responsibility.
+
 This permissive behaviour allows dialect documents to carry additional information without immediately breaking older implementations. It also means that misspelled field names may go unnoticed; authors should validate dialect documents and review diagnostics carefully.
 
 ### 5.1 Identifier
@@ -665,7 +667,7 @@ The following example defines a dialect for software architecture. It is illustr
 
 ```yaml
 id: software-architecture
-version: 0.1.0-draft
+version: 0.4.0-draft
 title: Software Architecture
 description: |
   Conventions for describing software architecture.
@@ -897,8 +899,9 @@ The following items record the design decisions taken for this draft and the que
 
 ### 17.8 Dialect document validation
 
-- Publish a JSON Schema for the dialect document itself, or an equivalent normative structural definition.
-- Ensure that this validation respects the policy of ignoring unknown fields while rejecting malformed recognised fields.
+- A JSON Schema for the dialect document is published at [`dialect.schema.json`](dialect.schema.json) and can be printed with `gsl-dialect schema`.
+- The schema respects the policy of ignoring unknown fields while rejecting malformed recognised fields.
+- It is structural only: semantic validation of match expressions, attribute schemas and `$ref` targets remains an implementation responsibility.
 
 ## 18. Status of this specification
 
@@ -926,4 +929,4 @@ The following architectural decisions are treated as settled for this draft:
 - Explicit distinction between conformance violations and failures to complete validation.
 - Permissive handling of unknown fields.
 
-The diagnostic contract, dialect-document schema and full versioning rules still require final decisions. These should be resolved before declaring the specification implementation-ready.
+The diagnostic contract and full versioning rules still require final decisions. These should be resolved before declaring the specification implementation-ready.

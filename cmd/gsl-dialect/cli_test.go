@@ -77,6 +77,9 @@ func TestValidateNonConforming(t *testing.T) {
 	if !strings.Contains(out.String(), "Non-conforming: 1 violation(s)") {
 		t.Errorf("output missing violation summary: %q", out.String())
 	}
+	if !strings.Contains(out.String(), "Service: node a /:") {
+		t.Errorf("output missing rule label: %q", out.String())
+	}
 }
 
 func TestValidateInvalidDialect(t *testing.T) {

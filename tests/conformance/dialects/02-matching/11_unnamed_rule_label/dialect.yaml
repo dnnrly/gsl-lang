@@ -1,0 +1,12 @@
+id: unnamed-rule-label
+version: '1'
+nodes:
+  rules:
+  - match: 'kind == "service"'
+    attributes:
+      type: object
+      required:
+      - name
+      properties:
+        name:
+          type: string

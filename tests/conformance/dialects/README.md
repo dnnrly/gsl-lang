@@ -112,12 +112,16 @@ All `01-document` fixtures except `03`, `11` and `12` expect `invalid-dialect`.
 | `02_no_match_conforming` | A valid query that selects nothing |
 | `03_multiple_matches` | A query selecting several nodes |
 | `04_incidental_elements` | Edges in a node-query result are ignored by a node rule |
-| `05_representation_edge` | An edge rule, keyed by `from->to` |
+| `05_edge_rule` | An edge rule, keyed by `from->to` |
 | `06_set_definitions` | Defined, present sets are selected by name |
 | `07_unsupported_traversal` | Traversal is rejected at load |
 | `08_invalid_syntax` | A malformed query is rejected at load |
 | `09_pipeline_rejected` | A pipeline is rejected at load |
 | `10_explicit_subgraph_rejected` | The `subgraph` wrapper is rejected at load |
+| `11_unnamed_rule_label` | An unnamed rule is reported as `nodes.rules[0]` |
+| `12_scope_rejected` | `scope` is rejected at load |
+| `13_graph_transformation_rejected` | A `make` transformation is rejected at load |
+| `14_graph_source_rejected` | A `from` graph source is rejected at load |
 
 ### 03-projection — GSL-to-JSON projection (spec §9)
 
@@ -148,7 +152,9 @@ All `01-document` fixtures except `03`, `11` and `12` expect `invalid-dialect`.
 | `11_additional_properties_allowed` | `additionalProperties: true` |
 | `12_empty_value_schema` | A schema constraining the Empty representation |
 | `13_node_reference_schema` | A schema constraining the reference representation |
-| `14_multiple_definitions_same_element` | Two rules validate one element independently |
+| `14_multiple_rules_same_element` | Two rules validate one element independently |
+| `15_internal_ref` | An internal `$ref` resolves within the rule's schema |
+| `16_external_ref_rejected` | An external `$ref` is rejected at load without network access |
 
 ### 05-outcomes — outcome semantics (spec §10, §11)
 
@@ -170,6 +176,7 @@ All `01-document` fixtures except `03`, `11` and `12` expect `invalid-dialect`.
 | `05_implicit_set_counts_as_present` | An implicitly created, non-empty set satisfies strict policy |
 | `06_set_attributes_validated` | A set definition's `attributes` schema is validated |
 | `07_optional_attributes` | A set definition without `attributes` still documents the set |
+| `08_edge_membership_counts_for_allow_empty` | Edge membership makes a set non-empty |
 
 ## Known limitations
 

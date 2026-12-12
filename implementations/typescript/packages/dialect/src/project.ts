@@ -8,7 +8,7 @@ import { isNodeRef, type Attributes } from "@gsl-lang/core";
  *
  * The projection is deterministic and preserves the semantic distinctions
  * defined by GSL; it never coerces one value type into another. The mappings
- * are normative (`spec/dialects/DIALECTS_SPEC.md` §8.3):
+ * are normative (`spec/dialects/DIALECTS_SPEC.md` §9.3):
  *
  * - string        -> JSON string
  * - number        -> JSON number (preserving the value)

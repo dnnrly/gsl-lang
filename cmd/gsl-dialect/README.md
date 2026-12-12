@@ -13,6 +13,7 @@ and project graph attributes into the JSON instances a dialect validates.
 ```
 gsl-dialect validate -d <dialect.yaml> [-i <graph.gsl>] [--json]
 gsl-dialect project  -d <dialect.yaml> [-i <graph.gsl>]
+gsl-dialect schema
 gsl-dialect version
 ```
 
@@ -41,11 +42,19 @@ Text output on violations:
 
 ```
 Non-conforming: 1 violation(s) in model.gsl
-  node gateway /replicas: minimum: got 0, want 1
+  Service: node gateway /replicas: minimum: got 0, want 1
+```
+
+Set policy violations name the set definition where one exists; an undefined
+set has no definition, so the label is omitted:
+
+```
+  critical: set critical /: required set is not present in the graph
+  set beta /: set is not defined by the dialect
 ```
 
 The `--json` report is a provisional shape pending a standardised diagnostic
-contract (see `spec/dialects/DIALECTS_SPEC.md` §16.4):
+contract (see `spec/dialects/DIALECTS_SPEC.md` §17.6):
 
 ```json
 {
@@ -67,10 +76,10 @@ contract (see `spec/dialects/DIALECTS_SPEC.md` §16.4):
 ## `project`
 
 Loads the dialect and prints the projected attribute map for every matched
-element, keyed by definition and element reference. Each reference maps to a
-**list** of projected instances, so two elements that share a reference (for
-example two unlabelled edges between the same endpoints) are both reported
-rather than one overwriting the other. This is the JSON instance a dialect's
+element, keyed by rule label (or set name) and element reference. Each
+reference maps to a **list** of projected instances, so two elements that share
+a reference (for example two unlabelled edges between the same endpoints) are
+both reported rather than one overwriting the other. This is the JSON instance a dialect's
 schemas validate; it is useful for debugging projection independently of JSON
 Schema validation.
 
@@ -89,6 +98,19 @@ Schema validation.
 }
 ```
 
+## `schema`
+
+Prints the published JSON Schema for dialect documents
+([`spec/dialects/dialect.schema.json`](../../spec/dialects/dialect.schema.json))
+to stdout. The schema checks the recognised structure and field types while
+permitting unknown fields; it does not evaluate match expressions or attribute
+schemas. Use it to validate a dialect document in an editor or CI before
+running `validate`:
+
+```
+gsl-dialect schema > dialect.schema.json
+```
+
 ## Exit codes
 
 | Code | Meaning |
@@ -99,7 +121,7 @@ Schema validation.
 
 The distinction between codes `1` and `2` matches the specification's
 separation of a non-conforming graph from incomplete validation
-(`DIALECTS_SPEC.md` §10.2, §10.4).
+(`DIALECTS_SPEC.md` §11.2, §11.4).
 
 ## Building
 
