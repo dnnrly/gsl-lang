@@ -415,6 +415,26 @@ func TestInvalidDialectRejected(t *testing.T) {
 			wantPath: "sets.definitions[critical].attributes",
 		},
 		{
+			name:     "null title",
+			yaml:     "id: x\nversion: \"1\"\ntitle: null\n",
+			wantPath: "title",
+		},
+		{
+			name:     "null description",
+			yaml:     "id: x\nversion: \"1\"\ndescription: null\n",
+			wantPath: "description",
+		},
+		{
+			name:     "null rule guidance",
+			yaml:     "id: x\nversion: \"1\"\nnodes:\n  rules:\n    - match: 'kind exists'\n      guidance: null\n      attributes:\n        type: object\n",
+			wantPath: "nodes.rules[0].guidance",
+		},
+		{
+			name:     "null set description",
+			yaml:     "id: x\nversion: \"1\"\nsets:\n  definitions:\n    critical:\n      description: null\n",
+			wantPath: "sets.definitions[critical].description",
+		},
+		{
 			name:     "not a mapping",
 			yaml:     "- a\n- b\n",
 			wantPath: "",

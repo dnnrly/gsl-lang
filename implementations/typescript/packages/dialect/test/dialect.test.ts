@@ -273,6 +273,29 @@ test("empty document is rejected at load", () => {
   assert.throws(() => dialect(""), LoadError);
 });
 
+test("null prose fields are rejected at load", () => {
+  const cases = [
+    ["title", `id: x\nversion: \"1\"\ntitle: null\n`],
+    ["description", `id: x\nversion: \"1\"\ndescription: null\n`],
+    ["guidance", `id: x\nversion: \"1\"\nguidance: null\n`],
+    [
+      "nodes.rules[0].guidance",
+      `id: x\nversion: \"1\"\nnodes:\n  rules:\n    - match: 'kind exists'\n      guidance: null\n      attributes:\n        type: object\n`,
+    ],
+    [
+      "sets.definitions[critical].description",
+      `id: x\nversion: \"1\"\nsets:\n  definitions:\n    critical:\n      description: null\n`,
+    ],
+  ] as const;
+
+  for (const [wantPath, src] of cases) {
+    assert.throws(
+      () => dialect(src),
+      (err: unknown) => err instanceof LoadError && err.path === wantPath,
+    );
+  }
+});
+
 test("a matching error surfaces as a MatchingError", () => {
   const d = dialect(`
 id: matching

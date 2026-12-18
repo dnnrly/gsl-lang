@@ -150,14 +150,11 @@ func requiredString(node *yaml.Node, path string) (string, error) {
 }
 
 // optionalString validates an optional prose field such as `title` or a rule's
-// `description`. An absent field and an explicit null both yield the empty
-// string; any other non-string scalar or a collection is rejected rather than
-// coerced, matching the published JSON Schema.
+// `description`. An absent field yields the empty string; any present non-string
+// value (including an explicit null) is rejected rather than coerced, matching
+// the published JSON Schema and §5.
 func optionalString(node *yaml.Node, path string) (string, error) {
 	if node.Kind == 0 {
-		return "", nil
-	}
-	if node.Kind == yaml.ScalarNode && node.Tag == "!!null" {
 		return "", nil
 	}
 	if node.Kind != yaml.ScalarNode || node.Tag != "!!str" {

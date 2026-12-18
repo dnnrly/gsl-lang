@@ -543,7 +543,7 @@ function isMapping(value: unknown): value is Record<string, unknown> {
 }
 
 function optionalString(path: string, value: unknown): string {
-  if (value === undefined || value === null) return "";
+  if (value === undefined) return "";
   if (typeof value !== "string") {
     throw new LoadError(path, "must be a string");
   }
