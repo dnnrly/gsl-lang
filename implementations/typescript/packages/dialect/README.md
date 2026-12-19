@@ -25,20 +25,46 @@ import { load } from "@gsl-lang/dialect";
 const dialect = load(`
 id: software-architecture
 version: "1"
-elements:
-  Service:
-    representation: node
-    match:
-      query: 'subgraph node.kind == "service"'
-    attributes:
-      type: object
-      required: [kind]
-      properties:
-        kind:
-          const: service
+nodes:
+  rules:
+    - name: Service
+      match: 'kind == "service"'
+      attributes:
+        type: object
+        required: [kind]
+        properties:
+          kind:
+            const: service
 `);
 
 const { graph } = parse('node api [kind="service"]');
+const report = dialect.validate(graph);
+report.conforms; // true
+```
+
+Sets are declared by name and checked by declaration policy rather than
+matched by a query:
+
+```ts
+const dialect = load(`
+id: classifications
+version: "1"
+sets:
+  policy:
+    allow_undefined: false
+    require_all: true
+    allow_empty: false
+  definitions:
+    critical:
+      attributes:
+        type: object
+        required: [tier]
+        properties:
+          tier:
+            enum: [gold, silver]
+`);
+
+const { graph } = parse("set critical [tier=\"gold\"]\nnode api @critical");
 const report = dialect.validate(graph);
 report.conforms; // true
 ```
@@ -48,7 +74,7 @@ report.conforms; // true
 ```
 packages/dialect/
   src/document.ts     # load: YAML document parsing and schema compilation
-  src/match.ts        # element matching via the supported GQL subset
+  src/match.ts        # node and edge matching via the supported GQL subset
   src/project.ts      # GSL-to-JSON attribute projection
   src/result.ts       # outcomes, violations and error types
   test/conformance.test.ts  # runs the shared fixtures
@@ -64,5 +90,6 @@ parses `graph.gsl`, and compares the projected instances and violation set with
 
 The supported match-query subset is defined in
 [`spec/dialects/SUPPORTED_GQL_SUBSET.md`](../../../spec/dialects/SUPPORTED_GQL_SUBSET.md):
-a single `subgraph` predicate with no traversal, scope, pipeline or
-graph-algebra stage.
+each rule's `match` is a bare attribute predicate that is expanded to a single
+`subgraph` predicate using the enclosing section's element prefix, with no
+traversal, scope, pipeline or graph-algebra stage.

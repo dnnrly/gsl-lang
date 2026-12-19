@@ -31,17 +31,16 @@ func getBinaryPath(t *testing.T) string {
 const integrationDialect = `
 id: integration
 version: "1"
-elements:
-  Service:
-    representation: node
-    match:
-      query: 'kind == "service"'
-    attributes:
-      type: object
-      required: [name]
-      properties:
-        name:
-          type: string
+nodes:
+  rules:
+    - name: Service
+      match: 'kind == "service"'
+      attributes:
+        type: object
+        required: [name]
+        properties:
+          name:
+            type: string
 `
 
 func writeFile(t *testing.T, dir, name, content string) string {
@@ -71,6 +70,7 @@ func TestCLIExitCodes(t *testing.T) {
 		{"invalid-dialect", []string{"validate", "-d", invalidDialect, "-i", conforming}, 2},
 		{"missing-dialect-flag", []string{"validate", "-i", conforming}, 2},
 		{"project", []string{"project", "-d", dialectPath, "-i", conforming}, 0},
+		{"schema", []string{"schema"}, 0},
 	}
 
 	for _, tc := range tests {

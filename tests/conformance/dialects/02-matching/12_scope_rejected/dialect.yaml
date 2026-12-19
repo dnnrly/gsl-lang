@@ -1,0 +1,8 @@
+id: scope-rejected
+version: '1'
+nodes:
+  rules:
+  - name: Service
+    match: 'kind == "service" scope'
+    attributes:
+      type: object

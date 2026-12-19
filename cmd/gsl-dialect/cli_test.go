@@ -16,17 +16,16 @@ import (
 const validDialect = `
 id: test-dialect
 version: "1"
-elements:
-  Service:
-    representation: node
-    match:
-      query: 'kind == "service"'
-    attributes:
-      type: object
-      required: [name]
-      properties:
-        name:
-          type: string
+nodes:
+  rules:
+    - name: Service
+      match: 'kind == "service"'
+      attributes:
+        type: object
+        required: [name]
+        properties:
+          name:
+            type: string
 `
 
 func writeTemp(t *testing.T, name, content string) string {
@@ -78,6 +77,9 @@ func TestValidateNonConforming(t *testing.T) {
 	if !strings.Contains(out.String(), "Non-conforming: 1 violation(s)") {
 		t.Errorf("output missing violation summary: %q", out.String())
 	}
+	if !strings.Contains(out.String(), "Service: node a /:") {
+		t.Errorf("output missing rule label: %q", out.String())
+	}
 }
 
 func TestValidateInvalidDialect(t *testing.T) {
@@ -112,13 +114,12 @@ func TestProjectDuplicateEdgesCollapse(t *testing.T) {
 	const edgeDialect = `
 id: edge-dialect
 version: "1"
-elements:
-  Link:
-    representation: edge
-    match:
-      query: 'protocol exists'
-    attributes:
-      type: object
+edges:
+  rules:
+    - name: Link
+      match: 'protocol exists'
+      attributes:
+        type: object
 `
 
 	var out bytes.Buffer

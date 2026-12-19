@@ -1,0 +1,8 @@
+id: node-depth-rejected
+version: '1'
+nodes:
+  rules:
+  - name: Deep
+    match: depth == 0
+    attributes:
+      type: object

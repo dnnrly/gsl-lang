@@ -10,6 +10,11 @@ import (
 )
 
 // Outcome is the result of dialect conformance validation.
+//
+// Incomplete validation — an invalid dialect, a matching error, or a
+// projection error — is returned as an error by Dialect.Validate, never as an
+// Outcome. The command-line tool maps such an error to its "incomplete" exit
+// code (spec §11.4).
 type Outcome int
 
 const (
@@ -20,11 +25,6 @@ const (
 	// OutcomeNonConforming means the dialect is valid, validation completed,
 	// and one or more matched elements violated their constraints.
 	OutcomeNonConforming
-
-	// OutcomeIncomplete means matching or validation failed in a way that
-	// prevented the required checks from completing. It is never reported as
-	// conformance.
-	OutcomeIncomplete
 )
 
 func (o Outcome) String() string {
@@ -33,8 +33,6 @@ func (o Outcome) String() string {
 		return "conforming"
 	case OutcomeNonConforming:
 		return "non-conforming"
-	case OutcomeIncomplete:
-		return "incomplete"
 	default:
 		return fmt.Sprintf("unknown(%d)", int(o))
 	}
@@ -55,9 +53,11 @@ func (r *Report) Conforms() bool {
 	return r.Outcome == OutcomeConforming
 }
 
-// Violation describes a single attribute constraint violation.
+// Violation describes a single conformance violation: either an attribute
+// constraint failure or a set policy failure.
 type Violation struct {
-	// Definition is the name of the element definition that was violated.
+	// Definition is the rule label or set name that selected the element. It is
+	// empty for a policy violation concerning a set that has no definition.
 	Definition string
 
 	// Representation is the kind of the offending element.
@@ -86,7 +86,8 @@ func (v Violation) String() string {
 // LoadError describes a dialect document that is invalid and was rejected
 // before graph validation began.
 type LoadError struct {
-	// Path locates the offending field, for example "elements[Service].match".
+	// Path locates the offending field, for example "nodes.rules[0].match" or
+	// "sets.definitions[critical].attributes".
 	Path string
 
 	// Message explains the problem.
@@ -134,7 +135,7 @@ func (e *ProjectionError) Unwrap() error { return e.Err }
 
 // violationsFromJSON flattens a JSON Schema validation error into dialect
 // violations, one per leaf cause.
-func violationsFromJSON(verr *jsonschema.ValidationError, el *ElementDefinition, element string) []Violation {
+func violationsFromJSON(verr *jsonschema.ValidationError, selected Selected) []Violation {
 	var out []Violation
 	var collect func(e *jsonschema.ValidationError, location []string)
 	collect = func(e *jsonschema.ValidationError, location []string) {
@@ -144,9 +145,9 @@ func violationsFromJSON(verr *jsonschema.ValidationError, el *ElementDefinition,
 		}
 		if len(e.Causes) == 0 {
 			out = append(out, Violation{
-				Definition:       el.Name,
-				Representation:   el.Representation,
-				Element:          element,
+				Definition:       selected.Definition,
+				Representation:   selected.Representation,
+				Element:          selected.Element,
 				InstanceLocation: jsonPointer(loc),
 				Message:          e.Error(),
 			})

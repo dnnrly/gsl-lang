@@ -248,7 +248,7 @@ The CLI tools are Unix-composable: GSL in, canonical GSL or a diagram out, via s
 What GSL deliberately is not — and why that is by design:
 
 - **Not a layout engine.** Diagram output exists; appearance is a view, not the product. Render through Mermaid, PlantUML and others.
-- **Not a schema or validation framework.** Graphs are accepted as written, with non-fatal warnings. Staying small is the point.
+- **Not a schema or validation framework.** The core language accepts graphs as written, with non-fatal warnings. Staying small is the point; opt-in [dialects](guides/DIALECT_GUIDE.md) add convention checking on top without changing GSL.
 - **Not a database.** No persistence, indexing or live multi-user querying. Queries are file-in, file-out transformations.
 - **Not a general data format.** GSL is for graph-shaped knowledge only.
 

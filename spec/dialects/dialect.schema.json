@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gsl-lang:dialect-schema:0.4.0-draft",
+  "$comment": "Versioned identifier for the 0.4.0-draft dialect document schema. The canonical downloadable copy is spec/dialects/dialect.schema.json in the gsl-lang repository.",
+  "title": "GSL dialect document",
+  "description": "Structural schema for a GSL dialect document. It validates the recognised fields and their types, permits unknown fields as required by the dialect specification, and does not attempt semantic validation of match expressions or attribute schemas.",
+  "type": "object",
+  "required": [
+    "id",
+    "version"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "guidance": {
+      "type": "string"
+    },
+    "nodes": {
+      "$ref": "#/$defs/section"
+    },
+    "edges": {
+      "$ref": "#/$defs/section"
+    },
+    "sets": {
+      "$ref": "#/$defs/sets"
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "section": {
+      "type": "object",
+      "properties": {
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rule"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "rule": {
+      "type": "object",
+      "required": [
+        "match",
+        "attributes"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "guidance": {
+          "type": "string"
+        },
+        "match": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attributes": {
+          "$ref": "#/$defs/schema"
+        }
+      },
+      "additionalProperties": true
+    },
+    "sets": {
+      "type": "object",
+      "properties": {
+        "policy": {
+          "$ref": "#/$defs/policy"
+        },
+        "definitions": {
+          "$ref": "#/$defs/definitions"
+        }
+      },
+      "additionalProperties": true
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "allow_undefined": {
+          "type": "boolean"
+        },
+        "require_all": {
+          "type": "boolean"
+        },
+        "allow_empty": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "definitions": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/setDefinition"
+      }
+    },
+    "setDefinition": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "guidance": {
+          "type": "string"
+        },
+        "attributes": {
+          "$ref": "#/$defs/schema"
+        }
+      },
+      "additionalProperties": true
+    },
+    "schema": {
+      "type": [
+        "object",
+        "boolean"
+      ]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+id: node-depends-on-rejected
+version: '1'
+nodes:
+  rules:
+  - name: Dependent
+    match: depends on protocol == "http"
+    attributes:
+      type: object

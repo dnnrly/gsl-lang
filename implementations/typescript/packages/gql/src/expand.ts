@@ -33,12 +33,15 @@ export class MatchExpandError extends Error {}
  * `subgraph node.kind == "service" AND node.active exists`.
  *
  * The rewrite is token-aware: string literals and numbers are never modified,
- * and grammatical keywords are preserved. `depth` is a derived edge attribute
- * and always expands to `edge.depth`.
+ * and grammatical keywords are preserved. `parent`, `depends on` and `depth`
+ * describe edge hierarchy and are valid only for element `edge`; they are
+ * rejected for node rules because GQL defines no node variants of those
+ * predicates.
  *
  * Throws a {@link MatchExpandError} if the expression contains an explicit
- * element prefix, an explicit `subgraph` keyword, a pipeline, or another token
- * that cannot appear in a bare match predicate.
+ * element prefix, an explicit `subgraph` keyword, a pipeline, an edge-only
+ * predicate under a node rule, or another token that cannot appear in a bare
+ * match predicate.
  */
 export function expandMatchQuery(element: string, expr: string): string {
   if (element !== "node" && element !== "edge") {
@@ -92,6 +95,12 @@ export function expandMatchQuery(element: string, expr: string): string {
           expectTerm = false;
           sawTerm = true;
           break;
+        }
+
+        // `parent`, `depends on` and `depth` describe edge hierarchy and are
+        // edge-only predicates in GQL; a node rule cannot express them.
+        if ((word === "parent" || word === "depends" || word === "depth") && element !== "edge") {
+          throw new MatchExpandError(`predicate ${JSON.stringify(word)} is only valid in an edge rule`);
         }
 
         switch (word) {

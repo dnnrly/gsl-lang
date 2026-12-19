@@ -39,7 +39,10 @@ The repository is organised so that language definitions, implementations and
 shared test material are independent:
 
 - `spec/` — language-neutral normative specifications (`spec/gsl/` for GSL,
-  `spec/gql/` for GQL, `spec/dialects/` for dialect documents).
+  `spec/gql/` for GQL, `spec/dialects/` for dialect documents). One exception:
+  `spec/dialects/schema.go` is a tiny Go `go:embed` package that ships the
+  adjacent `dialect.schema.json`; it must live beside the file and holds no
+  language content.
 - `implementations/` — one directory per implementation (`implementations/go/`
   is the canonical reference; `implementations/typescript/` is an npm workspace
   with GSL and GQL packages — see below).
@@ -82,7 +85,7 @@ shared test material are independent:
 **CLI Tools:**
 - `cmd/gsl-diagram/` - Converts GSL graphs to diagram formats (Mermaid, PlantUML)
 - `cmd/gsl-query/` - Runs GSL queries from the command line
-- `cmd/gsl-dialect/` - Validates GSL graphs against dialect documents and projects attributes to JSON (exit 0 conforming, 1 non-conforming, 2 incomplete)
+- `cmd/gsl-dialect/` - Validates GSL graphs against dialect documents (node/edge rules, set definitions and set policy) and projects attributes to JSON (exit 0 conforming, 1 non-conforming, 2 incomplete)
 - `cmd/gsl-lsp/` - LSP server binary entry point
 
 **LSP Server:**
@@ -160,7 +163,7 @@ make lint
 | Flagship/advanced examples | examples/flagship_test.go, examples/advanced_test.go, examples/flagships/*, examples/advanced/* |
 | Documentation learning journey | docs/README.md (IA index), docs/getting-started/, docs/concepts/, docs/tutorials/ (+ modelling-with-gsl.md), docs/cookbook/ |
 | Query language tests | tests/conformance/gql/*, tests/conformance/gql/README.md |
-| Dialect validation | spec/dialects/*, implementations/go/dialect/*, cmd/gsl-dialect/*, tests/conformance/dialects/*, examples/dialects/*, guides/DIALECT_GUIDE.md |
+| Dialect validation | spec/dialects/* (including dialect.schema.json), implementations/go/dialect/*, cmd/gsl-dialect/* (including the schema command and schema_test.go), tests/conformance/dialects/*, examples/dialects/*, guides/DIALECT_GUIDE.md |
 | Dialect conformance tests | tests/conformance/dialects/* (runner: implementations/go/dialect/fixtures_test.go) |
 | Acceptance tests | test/features/*.feature, test/*_test.go |
 | Agent skill | .agents/skills/gsl-modelling/* (authored: SKILL.md, references/{MODELLING,TOOLING,EXAMPLES}.md and mirrored guides, scripts/validate.sh), .agents/skills/gsl-dialect-authoring/* (authored: SKILL.md, references/WORKFLOW.md and mirrored guides, scripts/validate.sh), tests/agent_skill_test.go (mirror drift: TestAgentSkillMirrorDrift), examples/skill-behaviour/* |

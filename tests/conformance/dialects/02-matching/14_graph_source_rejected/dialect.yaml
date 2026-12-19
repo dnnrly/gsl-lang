@@ -1,0 +1,8 @@
+id: graph-source-rejected
+version: '1'
+nodes:
+  rules:
+  - name: Service
+    match: 'from API'
+    attributes:
+      type: object

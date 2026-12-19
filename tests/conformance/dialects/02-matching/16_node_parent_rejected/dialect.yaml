@@ -1,0 +1,8 @@
+id: node-parent-rejected
+version: '1'
+nodes:
+  rules:
+  - name: Nested
+    match: parent exists
+    attributes:
+      type: object

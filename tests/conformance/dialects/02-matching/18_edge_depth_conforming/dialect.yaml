@@ -1,0 +1,8 @@
+id: edge-depth
+version: '1'
+edges:
+  rules:
+  - name: TopLevel
+    match: depth == 0
+    attributes:
+      type: object
