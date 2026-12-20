@@ -16,7 +16,7 @@ import (
 // canonical-form fixtures. This file lives in implementations/go, so the
 // repository tests directory is two levels up.
 func conformanceGSLDir() string {
-	return filepath.Join("..", "..", "tests", "conformance", "gsl", "canonical")
+	return filepath.Join("..", "..", "conformance", "gsl", "canonical")
 }
 
 // TestGSLConformance checks that serializing a parsed input matches the exact

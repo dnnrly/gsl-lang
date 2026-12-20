@@ -66,7 +66,7 @@ numbers, strings are JSON strings (never coerced to numbers), Empty values are
 ## Layout
 
 ```
-tests/conformance/dialects/
+conformance/dialects/
   01-document/              → dialect document structure and rejection
   02-matching/              → node and edge matching and selection
   03-projection/            → GSL-to-JSON value projection

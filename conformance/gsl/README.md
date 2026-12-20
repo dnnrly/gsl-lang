@@ -17,7 +17,7 @@ particular implementation.
 ## Structure
 
 ```
-tests/conformance/gsl/
+conformance/gsl/
   canonical/      → parse input.gsl, serialize, compare with expected.gsl
 ```
 

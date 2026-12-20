@@ -18,7 +18,7 @@ GSL language family:
 
 All packages are ESM, written with strict TypeScript, and build to `dist/`.
 They are validated against the shared, language-neutral conformance fixtures
-under [`tests/conformance/`](../../tests/conformance/README.md); serialization
+under [`conformance/`](../../conformance/README.md); serialization
 matches the Go reference implementation byte-for-byte.
 
 - **Status:** functional (parser, serializer, query engine, dialect

@@ -5,7 +5,7 @@
 **Target:** GSL v1.0 draft
 **Schema standard:** JSON Schema Draft 2020-12
 **Normative companion:** [SUPPORTED_GQL_SUBSET.md](../../../../spec/dialects/SUPPORTED_GQL_SUBSET.md)
-**Reference implementation:** `implementations/go/dialect` (Go); conformance fixtures in `tests/conformance/dialects/`
+**Reference implementation:** `implementations/go/dialect` (Go); conformance fixtures in `conformance/dialects/`
 
 ## 1. Purpose
 

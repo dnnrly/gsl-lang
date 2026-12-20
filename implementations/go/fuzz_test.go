@@ -61,7 +61,7 @@ func FuzzLexer(f *testing.F) {
 	f.Add([]byte("node A # inline comment\nset B"))
 	f.Add([]byte("E1: A -> B { B -> C }"))
 
-	for _, input := range loadGSLFiles("../../examples", "../../tests/conformance/gql") {
+	for _, input := range loadGSLFiles("../../examples", "../../conformance/gql") {
 		f.Add([]byte(input))
 	}
 
@@ -114,7 +114,7 @@ func FuzzParse(f *testing.F) {
 	f.Add("node node")
 	f.Add("node A: \"Start\"\nnode B: \"End\"\nA->B")
 
-	for _, input := range loadGSLFiles("../../examples", "../../tests/conformance/gql") {
+	for _, input := range loadGSLFiles("../../examples", "../../conformance/gql") {
 		f.Add(input)
 	}
 
@@ -142,7 +142,7 @@ func FuzzRoundTrip(f *testing.F) {
 	f.Add("node A [x=1] @s1 @s2")
 	f.Add("A:A->A,A")
 
-	for _, input := range loadGSLFiles("../../examples", "../../tests/conformance/gql") {
+	for _, input := range loadGSLFiles("../../examples", "../../conformance/gql") {
 		f.Add(input)
 	}
 

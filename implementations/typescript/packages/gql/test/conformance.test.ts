@@ -13,11 +13,11 @@ import { runQuery } from "../src/index.js";
 function findConformanceDir(): string {
   let dir = dirname(fileURLToPath(import.meta.url));
   while (dir !== dirname(dir)) {
-    const candidate = join(dir, "tests", "conformance", "gql");
+    const candidate = join(dir, "conformance", "gql");
     if (existsSync(candidate)) return candidate;
     dir = dirname(dir);
   }
-  throw new Error("could not locate tests/conformance/gql");
+  throw new Error("could not locate conformance/gql");
 }
 
 function findFixtures(root: string): string[] {

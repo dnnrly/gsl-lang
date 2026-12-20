@@ -13,7 +13,7 @@ fixtures are independent of any particular implementation.
 ## Layout
 
 ```
-tests/conformance/
+conformance/
   gql/        # GQL query fixtures (graph.gsl + query.gql + result.gsl)
     README.md # catalog, learning path and semantic notes
   gsl/        # GSL canonical-form fixtures (input.gsl + expected.gsl)

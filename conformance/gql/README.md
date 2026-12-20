@@ -22,7 +22,7 @@ it produces the same `result.gsl` for the given `graph.gsl` and `query.gql`.
 Fixtures are nested under numbered group directories:
 
 ```
-tests/conformance/gql/
+conformance/gql/
   01-basics/              → simple subgraph extraction
   02-predicates/          → filtering conditions (exists, in, !=, AND)
   03-make/                → attribute assignment

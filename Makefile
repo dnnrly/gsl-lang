@@ -30,7 +30,7 @@ clean:
 
 .PHONY: diagrams
 diagrams: ## render the .svg diagrams committed for README display (needs mmdc + python3)
-	./scripts/render-diagrams.sh
+	./tools/render-diagrams.sh
 
 .PHONY: lint
 lint: ## run linting

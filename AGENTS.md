@@ -68,15 +68,15 @@ shared test material are independent:
   Build/typecheck/test via `npm install`, `npm run typecheck`, `npm test`. No
   CLI or LSP.
 - Tests mirror the shared corpora: the GQL conformance fixtures
-  (`tests/conformance/gql`), the dialect conformance fixtures
-  (`tests/conformance/dialects`), the `examples/` round-trip corpus, the
+  (`conformance/gql`), the dialect conformance fixtures
+  (`conformance/dialects`), the `examples/` round-trip corpus, the
   flagship/advanced model+query fixtures, and the markdown `gsl`/`gql` blocks
   (`packages/{gql,dialect}/test/*`).
 
 **Tests:**
 - `implementations/go/*_test.go` - Unit and fuzz tests for the Go library
 - `implementations/go/query/*_test.go` - GQL library tests and fixtures
-- `tests/conformance/` - shared, language-neutral conformance fixtures (`gql/`)
+- `conformance/` - shared, language-neutral conformance fixtures (`gql/`)
 - `tests/` - repository meta-tests: `markdown_test.go` (validates all code
   blocks in `.md` files), `agent_skill_test.go`, and `harness.go`/`main_test.go`
 - `cmd/gsl-diagram/cli_integration_test.go` - CLI tool integration tests (requires `mmdc` and `plantuml`)
@@ -162,9 +162,9 @@ make lint
 | Documentation examples | README.md, spec/gsl/SPEC.md, guides/GSL_GUIDE.md |
 | Flagship/advanced examples | examples/flagship_test.go, examples/advanced_test.go, examples/flagships/*, examples/advanced/* |
 | Documentation learning journey | docs/README.md (IA index), docs/getting-started/, docs/concepts/, docs/tutorials/ (+ modelling-with-gsl.md), docs/cookbook/ |
-| Query language tests | tests/conformance/gql/*, tests/conformance/gql/README.md |
-| Dialect validation | spec/dialects/* (including dialect.schema.json), implementations/go/dialect/*, cmd/gsl-dialect/* (including the schema command and schema_test.go), tests/conformance/dialects/*, examples/dialects/*, guides/DIALECT_GUIDE.md |
-| Dialect conformance tests | tests/conformance/dialects/* (runner: implementations/go/dialect/fixtures_test.go) |
+| Query language tests | conformance/gql/*, conformance/gql/README.md |
+| Dialect validation | spec/dialects/* (including dialect.schema.json), implementations/go/dialect/*, cmd/gsl-dialect/* (including the schema command and schema_test.go), conformance/dialects/*, examples/dialects/*, guides/DIALECT_GUIDE.md |
+| Dialect conformance tests | conformance/dialects/* (runner: implementations/go/dialect/fixtures_test.go) |
 | Acceptance tests | test/features/*.feature, test/*_test.go |
 | Agent skill | .agents/skills/gsl-modelling/* (authored: SKILL.md, references/{MODELLING,TOOLING,EXAMPLES}.md and mirrored guides, scripts/validate.sh), .agents/skills/gsl-dialect-authoring/* (authored: SKILL.md, references/WORKFLOW.md and mirrored guides, scripts/validate.sh), tests/agent_skill_test.go (mirror drift: TestAgentSkillMirrorDrift), examples/skill-behaviour/* |
 
@@ -204,7 +204,7 @@ Each subsystem may contain:
 
 ## Test Fixture Documentation
 
-**Query Language Fixtures** — `tests/conformance/gql/README.md`
+**Query Language Fixtures** — `conformance/gql/README.md`
 
 To avoid context bloat when working with many test fixtures:
 - **All fixtures cataloged** in a single README with quick navigation table
@@ -214,9 +214,9 @@ To avoid context bloat when working with many test fixtures:
 
 **When adding/modifying query fixtures:**
 1. Create fixture directory with `graph.gsl`, `query.gql`, `result.gsl`
-2. Place it in the appropriate numbered group under `tests/conformance/gql/`
+2. Place it in the appropriate numbered group under `conformance/gql/`
 3. Verify it passes: `go test -v -run TestFixtures ./implementations/go/query`
-4. Update `tests/conformance/gql/README.md`:
+4. Update `conformance/gql/README.md`:
    - Add entry to appropriate group table
    - Include brief description (one line)
    - Add semantic note if behavior is non-obvious
