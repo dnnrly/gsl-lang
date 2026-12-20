@@ -57,7 +57,7 @@ func TestSchemaCommandPrintsCompilableSchema(t *testing.T) {
 
 func TestDialectSchemaAcceptsValidFixtures(t *testing.T) {
 	schema := compileDialectSchema(t)
-	root := filepath.Join("..", "..", "tests", "conformance", "dialects")
+	root := filepath.Join("..", "..", "conformance", "dialects")
 	err := filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
 		if err != nil || d.IsDir() || d.Name() != "dialect.yaml" {
 			return err
@@ -103,7 +103,7 @@ func TestDialectSchemaRejectsMalformedDocuments(t *testing.T) {
 		"01-document/22_rule_description_not_a_string",
 		"01-document/23_set_guidance_not_a_string",
 	}
-	root := filepath.Join("..", "..", "tests", "conformance", "dialects")
+	root := filepath.Join("..", "..", "conformance", "dialects")
 	for _, name := range cases {
 		t.Run(name, func(t *testing.T) {
 			path := filepath.Join(root, filepath.FromSlash(name), "dialect.yaml")

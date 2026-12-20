@@ -22,9 +22,9 @@ import (
 // language-neutral dialect conformance fixtures. It is expressed relative to
 // this package's directory (go test runs each package's tests from its own
 // source directory), so it resolves to
-// <repo-root>/tests/conformance/dialects.
+// <repo-root>/conformance/dialects.
 func conformanceDialectsDir() string {
-	return filepath.Join("..", "..", "..", "tests", "conformance", "dialects")
+	return filepath.Join("..", "..", "..", "conformance", "dialects")
 }
 
 // expectation is the shared, language-neutral expected outcome for a dialect

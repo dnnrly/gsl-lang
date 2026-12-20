@@ -611,7 +611,7 @@ func TestGQLFormatting_Unsupported(t *testing.T) {
 func findQueryFixtures() []string {
 	// Test may run from package dir (lsp/) or module root. Fixtures live in the
 	// shared, language-neutral conformance suite.
-	roots := []string{"../tests/conformance/gql", "tests/conformance/gql"}
+	roots := []string{"../conformance/gql", "conformance/gql"}
 	for _, root := range roots {
 		var matches []string
 		err := filepath.WalkDir(root, func(path string, d os.DirEntry, err error) error {

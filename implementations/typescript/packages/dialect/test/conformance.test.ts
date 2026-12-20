@@ -25,12 +25,12 @@ interface Expectation {
 }
 
 // The shared, language-neutral dialect fixtures live in the repository's
-// tests/conformance/dialects directory. Walk up from this compiled test file
+// conformance/dialects directory. Walk up from this compiled test file
 // until we find it.
 function findConformanceDir(): string {
   let dir = dirname(fileURLToPath(import.meta.url));
   while (true) {
-    const candidate = join(dir, "tests", "conformance", "dialects");
+    const candidate = join(dir, "conformance", "dialects");
     if (existsSync(candidate)) return candidate;
     const parent = dirname(dir);
     if (parent === dir) throw new Error("dialect conformance corpus not found");

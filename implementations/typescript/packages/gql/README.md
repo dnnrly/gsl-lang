@@ -38,6 +38,6 @@ packages/gql/
 ## Conformance
 
 The package executes each fixture directory under
-[`tests/conformance/gql`](../../../tests/conformance/README.md) — `graph.gsl`
+[`conformance/gql`](../../../conformance/gql/README.md) — `graph.gsl`
 plus `query.gql` — and compares the canonical serialization of the result with
 `result.gsl`, matching the Go reference implementation exactly.

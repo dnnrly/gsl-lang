@@ -110,14 +110,14 @@ func loadAllQueries(dirs ...string) []string {
 
 func FuzzGraphQuery(f *testing.F) {
 	// Seed from known-valid graph+query pairs in testdata
-	for _, p := range loadGraphQueryPairs("../../examples", "../../tests/conformance/gql") {
+	for _, p := range loadGraphQueryPairs("../../examples", "../../conformance/gql") {
 		f.Add(p[0], p[1])
 	}
 
 	// Also seed cross-product of popular graphs x popular queries so the
 	// fuzzer can mutate from combinations that are likely interesting.
-	graphs := loadAllGraphs("../../examples", "../../tests/conformance/gql")
-	queries := loadAllQueries("../../examples", "../../tests/conformance/gql")
+	graphs := loadAllGraphs("../../examples", "../../conformance/gql")
+	queries := loadAllQueries("../../examples", "../../conformance/gql")
 
 	// Pick a representative subset for the cross-product seed (limit
 	// to avoid combinatorial explosion in seed corpus).

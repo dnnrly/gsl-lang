@@ -55,6 +55,6 @@ compatibility policy.
 ## Conformance
 
 Observable behaviour described here is exercised by the shared, language-neutral
-fixtures under [`../tests/conformance/`](../tests/conformance/). See
-[`../tests/conformance/README.md`](../tests/conformance/README.md) for the
+fixtures under [`../conformance/`](../conformance/). See
+[`../conformance/README.md`](../conformance/README.md) for the
 fixture format and how a new implementation can run the suite.

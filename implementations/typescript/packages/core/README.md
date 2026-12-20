@@ -44,4 +44,4 @@ The model and rules mirror [`spec/gsl/SPEC.md`](../../../spec/gsl/SPEC.md) and
 [`spec/gsl/GRAMMAR.md`](../../../spec/gsl/GRAMMAR.md); the specification is
 authoritative. Serialization follows the canonical form rules and is verified
 byte-for-byte against the Go reference implementation for every
-`graph.gsl` file under [`tests/conformance/gql`](../../../tests/conformance/README.md).
+`graph.gsl` file under [`conformance/gql`](../../../conformance/README.md).

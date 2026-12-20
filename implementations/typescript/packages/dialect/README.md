@@ -83,7 +83,7 @@ packages/dialect/
 ## Conformance
 
 The package executes each fixture directory under
-[`tests/conformance/dialects`](../../../tests/conformance/dialects/README.md):
+[`conformance/dialects`](../../../conformance/dialects/README.md):
 it loads `dialect.yaml` (unless the expected outcome is `invalid-dialect`),
 parses `graph.gsl`, and compares the projected instances and violation set with
 `expected.yaml`, matching the Go reference implementation exactly.

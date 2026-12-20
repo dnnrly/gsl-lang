@@ -10,12 +10,12 @@ import { test } from "node:test";
 import { parse, serialize } from "../src/index.js";
 
 // The shared, language-neutral GSL canonical-form fixtures live in the
-// repository's tests/conformance/gsl/canonical directory. Walk up from this
+// repository's conformance/gsl/canonical directory. Walk up from this
 // compiled test file until we find it.
 function findConformanceDir(): string {
   let dir = dirname(fileURLToPath(import.meta.url));
   while (true) {
-    const candidate = join(dir, "tests", "conformance", "gsl", "canonical");
+    const candidate = join(dir, "conformance", "gsl", "canonical");
     if (existsSync(candidate)) return candidate;
     const parent = dirname(dir);
     if (parent === dir) throw new Error("gsl conformance corpus not found");

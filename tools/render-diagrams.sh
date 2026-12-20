@@ -10,7 +10,7 @@
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")/.." && pwd)"
-config="$here/scripts/puppeteer-config.json"
+config="$here/tools/puppeteer-config.json"
 tmpdir="${TMPDIR:-/tmp}/gsl-diagram-render.$$"
 trap 'rm -rf "$tmpdir"' EXIT
 mkdir -p "$tmpdir"

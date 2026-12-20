@@ -15,9 +15,9 @@ import (
 // conformanceGQLDir returns the repository-relative path to the shared,
 // language-neutral GQL conformance fixtures. It is expressed relative to this
 // package's directory (go test runs each package's tests from its own source
-// directory), so it resolves to <repo-root>/tests/conformance/gql.
+// directory), so it resolves to <repo-root>/conformance/gql.
 func conformanceGQLDir() string {
-	return filepath.Join("..", "..", "..", "tests", "conformance", "gql")
+	return filepath.Join("..", "..", "..", "conformance", "gql")
 }
 
 func TestFixtures(t *testing.T) {

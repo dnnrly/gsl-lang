@@ -38,7 +38,7 @@ sets:
 	f.Add("not: [a, mapping\n")
 	f.Add("id: refs\nversion: '1'\nnodes:\n  rules:\n  - match: 'kind exists'\n    attributes:\n      $ref: 'https://example.com/x.json'\n")
 
-	root := filepath.Join("..", "..", "..", "tests", "conformance", "dialects")
+	root := filepath.Join("..", "..", "..", "conformance", "dialects")
 	_ = filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
 		if err != nil || d.IsDir() || d.Name() != "dialect.yaml" {
 			return nil
